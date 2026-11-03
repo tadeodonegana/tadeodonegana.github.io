@@ -1,6 +1,6 @@
 /** @type {import("@types/eslint").Linter.Config} */
 module.exports = {
-	ignorePatterns: ["node_modules", "dist"],
+	ignorePatterns: ["node_modules", "dist", "public/vendor"],
 	root: true,
 	env: {
 		node: true,

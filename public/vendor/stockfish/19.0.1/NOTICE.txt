@@ -1,0 +1,43 @@
+Stockfish.js 19 — lite, single-threaded — release v19.0.1
+
+Stockfish.js (c) 2026 Chess.com, LLC, maintained by Nathan Rugg.
+Based on Stockfish by T. Romstad, M. Costalba, J. Kiiski, G. Linscott
+and other contributors. Lite neural network by Chris Bao (sscg13).
+
+These two engine files are unmodified upstream release artifacts:
+https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
+
+License: GNU General Public License version 3. The full license is
+provided alongside this notice in Copying.txt:
+/vendor/stockfish/19.0.1/Copying.txt
+
+Corresponding source and build instructions for this exact release:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.1.tar.gz
+https://github.com/nmrugg/stockfish.js/blob/v19.0.1/README.md#how-do-i-compile-the-engine
+
+Lite network used by the release:
+https://tests.stockfishchess.org/nns?network_name=nn-61e7af4bb97d
+
+SHA-256 checksums:
+ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a  stockfish-19-lite-single.js
+ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de  stockfish-19-lite-single.wasm
+0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b  Copying.txt
+
+Site integration notes
+----------------------
+The files are served locally and loaded only when a visitor makes a move.
+The single-threaded build does not need cross-origin isolation headers.
+Both files must stay together, with their original names; serve .wasm as
+application/wasm. No compiler or engine download is needed at site build time.
+
+src/utils/stockfish.ts contains the UCI adapter, skill level (3/20), and
+thinking time (350 ms). chess.js remains responsible for board state and rules.
+Each search owns a worker, which is terminated on completion, cancellation,
+or error. Browser caching reuses the downloaded files on subsequent turns.
+
+To update, download the matching lite-single .js and .wasm files plus
+Copying.txt from a pinned upstream release into a new version directory.
+Update STOCKFISH_URL in src/utils/stockfish.ts, this notice, the attribution
+link in ChessGame.astro, and the checksums. Preserve the upstream headers.
+Run the adapter tests and browser checks before removing the old directory.
