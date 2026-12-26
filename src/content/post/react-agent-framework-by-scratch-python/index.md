@@ -19,7 +19,7 @@ Agents are trending right now, but before all the hype, they had humble beginnin
 
 In the original paper[^1], the authors presented the idea of synergizing reasoning and action-taking in language models, making them more capable of handling several tasks.
 
-ReAct is inspired by the human ability to learn and make decisions by combining acting and reasoning.
+ReAct is inspired by the human ability to learn and make decisions by combining acting and reasoning. For the higher-level question of when an agent is worth building at all, I keep coming back to [my notes on Anthropic's Building Effective Agents](/posts/building-agents-my-notes/).
 
 With this framework, you can implement additional actions that an LLM can take, such as running calculations or searching for specific information in a database, then teach it how to request that those actions are run, and finally feed the results back into the LLM.
 

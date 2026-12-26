@@ -17,7 +17,7 @@ Below are some of my personal notes on the points that I find important, worth r
 
 ## Workflows vs. Agents
 
-Workflows and agents serve distinct purposes in system design. Workflows operate on fixed, predefined paths, making them ideal for tasks where every step is known in advance. Agents, however, are designed to determine their own course of action, adapting dynamically based on feedback from their environment. This distinction is crucial when deciding the approach for a given problem.
+Workflows and agents serve distinct purposes in system design. Workflows operate on fixed, predefined paths, making them ideal for tasks where every step is known in advance. Agents, however, are designed to determine their own course of action, adapting dynamically based on feedback from their environment. This distinction is crucial when deciding the approach for a given problem. If you want to see what that agent loop looks like in code, I implemented [a ReAct agent from scratch in Python](/posts/react-agent-framework-by-scratch-python/).
 
 Using agents when you don't need to is like using a Ferrari to go to the grocery store. It's not that you can't do it, but you're just making things more complicated than they need to be.
 

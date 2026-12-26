@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "../FormattedDate.astro";
+import { getAllPosts } from "@/utils";
+
+interface Props {
+	post: CollectionEntry<"post">;
+	limit?: number;
+}
+
+const { post, limit = 3 } = Astro.props;
+
+// Always skip drafts here, even in dev, so related links never point at unpublished posts.
+const candidates = (await getAllPosts()).filter((p) => p.slug !== post.slug && !p.data.draft);
+const currentTags = new Set(post.data.tags);
+
+function sharedTags(other: CollectionEntry<"post">) {
+	return other.data.tags.filter((tag) => currentTags.has(tag)).length;
+}
+
+const related = candidates
+	.map((p) => ({ post: p, shared: sharedTags(p) }))
+	.sort(
+		(a, b) =>
+			b.shared - a.shared ||
+			b.post.data.publishDate.valueOf() - a.post.data.publishDate.valueOf(),
+	)
+	.slice(0, limit)
+	.map(({ post }) => post);
+---
+
+{
+	related.length > 0 && (
+		<nav class="related-posts" aria-labelledby="related-posts-heading" data-pagefind-ignore>
+			<h2 id="related-posts-heading" class="title mb-4 text-xl">
+				Related posts
+			</h2>
+			<ul class="space-y-4">
+				{related.map((p) => (
+					<li>
+						<a href={`/posts/${p.slug}/`} class="cactus-link font-bold" data-astro-prefetch>
+							{p.data.title}
+						</a>
+						<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+							<FormattedDate date={p.data.publishDate} />
+							<span aria-hidden="true"> · </span>
+							{p.data.description}
+						</p>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.related-posts {
+		margin-top: 3rem;
+		padding-top: 2rem;
+		border-top: 1px dashed #666;
+	}
+</style>
