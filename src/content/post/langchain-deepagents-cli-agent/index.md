@@ -13,7 +13,7 @@ draft: false
 
 *[Originally posted on X.](https://x.com/tadeodonegana/status/2027478696286658778)*
 
-I work as an AI Engineer at [Tiendanube](https://www.tiendanube.com/) (Nuvemshop), one of Latin America's largest e-commerce platforms. We already ship agents with LangGraph and Langchain in production, and the LangChain ecosystem is a core part of our stack.
+I work as an AI Engineer at [Tiendanube](https://www.tiendanube.com/) (Nuvemshop), one of Latin America's largest e-commerce platforms. We already ship agents with LangGraph and Langchain in production, including [Lumi, our copilot for 180k+ merchants](/posts/langchain-lumi-ecommerce-copilot/), and the LangChain ecosystem is a core part of our stack.
 
 ![nube-agent CLI interface managing a Tiendanube store](./nube-agent-cli.jpeg "Nube Agent CLI")
 

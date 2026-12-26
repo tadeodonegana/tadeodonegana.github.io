@@ -65,7 +65,7 @@ The [LangChain benchmarking post on multi-agent architectures](https://blog.lang
 
 ![Multi-agent scaling performance chart comparing single, supervisor, and swarm architectures across distractor domains](./lumi-3.png)
 
-So today Lumi is a supervisor graph that orchestrates a set of specialist sub-agents.
+So today Lumi is a supervisor graph that orchestrates a set of specialist sub-agents. I had explored the same split of Tiendanube store management into focused sub-agents earlier, on a smaller scale, in [a CLI built with LangChain Deep Agents](/posts/langchain-deepagents-cli-agent/).
 
 ![Lumi architecture diagram showing parallel input middlewares, aggregator, supervisor, and specialist agents for catalog, orders, and discounts](./lumi-4.jpg)
 

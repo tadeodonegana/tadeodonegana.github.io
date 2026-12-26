@@ -136,7 +136,7 @@ With the historical conversations we run user behavior analysis, grouping them b
 
 ### Filesystems and StateBackend
 
-These days we're also integrating a filesystem into our agentic architecture, and to do that we're exploring the [StateBackend](https://reference.langchain.com/python/deepagents/backends/state/StateBackend) that LangChain offers through its deepagents package. This backend uses the graph's state as the filesystem, and as a consequence everything ends up persisted in the checkpointer.
+These days we're also integrating a filesystem into our agentic architecture, and to do that we're exploring the [StateBackend](https://reference.langchain.com/python/deepagents/backends/state/StateBackend) that LangChain offers through its deepagents package. This backend uses the graph's state as the filesystem, and as a consequence everything ends up persisted in the checkpointer. I first tried that backend while [building a store management CLI with Deep Agents](/posts/langchain-deepagents-cli-agent/).
 
 We're still exploring this solution, but no doubt much of what's discussed above will be influenced by this experimental change.
 
