@@ -1,0 +1,111 @@
+---
+import PageLayout from "@/layouts/Base";
+
+const meta = {
+	title: "Projects",
+	description:
+		"Selected AI agent systems, open-source tools, and side projects built by Tadeo Donegana Braunschweig.",
+};
+
+const projects: Array<{
+	name: string;
+	context: string;
+	description: string;
+	links: Array<{ label: string; href: string; external?: boolean }>;
+}> = [
+	{
+		name: "Lumi",
+		context: "Tiendanube / Nuvemshop",
+		description:
+			"Agentic e-commerce copilot embedded inside the merchant admin for 180,000+ merchants across LATAM. Built with a multi-agent supervisor architecture on LangGraph and MCP servers.",
+		links: [
+			{ label: "Architecture post", href: "/posts/langchain-lumi-ecommerce-copilot/" },
+			{ label: "Postgres checkpointer post", href: "/posts/scaling-langgraph-postgres-checkpointer/" },
+		],
+	},
+	{
+		name: "nube-agent",
+		context: "Open source",
+		description:
+			"CLI to manage Tiendanube and Nuvemshop online stores powered by LangChain Deep Agents, with specialist sub-agents, human-in-the-loop interrupts, and composite memory.",
+		links: [
+			{ label: "GitHub", href: "https://github.com/tadeodonegana/nube-agent", external: true },
+			{ label: "Write-up", href: "/posts/langchain-deepagents-cli-agent/" },
+		],
+	},
+	{
+		name: "X Content Filter Extension",
+		context: "Personal tool",
+		description:
+			"Browser extension that filters X (Twitter) feeds to hide unwanted noise and surface relevant posts, running gemini-2.5-flash-lite with a custom prompt iteratively improved with examples.",
+		links: [],
+	},
+	{
+		name: "Roomix",
+		context: "Co-founder (2024 – 2026)",
+		description: "AI virtual staging product for real estate listings.",
+		links: [{ label: "roomix.ai", href: "https://roomix.ai/", external: true }],
+	},
+	{
+		name: "Fopika",
+		context: "Side project",
+		description: "Web product available at fopika.com.",
+		links: [{ label: "fopika.com", href: "https://fopika.com/", external: true }],
+	},
+	{
+		name: "Atenty",
+		context: "Side project",
+		description: "Software project built on Supabase.",
+		links: [],
+	},
+];
+---
+
+<PageLayout meta={meta}>
+	<div class="space-y-8">
+		<section class="space-y-4">
+			<h1 class="title">Projects</h1>
+			<p>
+				A selection of production AI agent systems, open-source tools, and side projects I have
+				built or co-founded. For more context on my work, see <a
+					class="cactus-link inline-block"
+					href="/about/">About</a
+				> or my <a
+					class="cactus-link inline-block"
+					href="https://github.com/tadeodonegana"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>.
+			</p>
+		</section>
+
+		<section aria-label="Project list" class="space-y-6">
+			{
+				projects.map((project) => (
+					<div class="flex flex-col gap-2">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+							<h2 class="font-medium text-accent-2">
+								{project.name} · <span class="text-accent">{project.context}</span>
+							</h2>
+						</div>
+						<p class="text-sm text-gray-600 dark:text-gray-400">{project.description}</p>
+						{project.links.length > 0 && (
+							<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+								{project.links.map((link) => (
+									<a
+										class="cactus-link inline-block"
+										href={link.href}
+										target={link.external ? "_blank" : undefined}
+										rel={link.external ? "noopener noreferrer" : undefined}
+									>
+										{link.label}
+									</a>
+								))}
+							</div>
+						)}
+					</div>
+				))
+			}
+		</section>
+	</div>
+</PageLayout>

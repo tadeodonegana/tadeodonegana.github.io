@@ -5,12 +5,23 @@ import "../styles/global.css";
 
 type Props = SiteMeta;
 
-const { title, description, ogImage, articleDate } = Astro.props;
+const {
+	title,
+	description,
+	ogImage,
+	articleDate,
+	articleModifiedDate,
+	noindex = false,
+	isHome = false,
+	jsonLd,
+} = Astro.props;
 
 const titleSeparator = "•";
-const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`;
+const siteTitle = isHome ? siteConfig.title : `${title} ${titleSeparator} ${siteConfig.title}`;
+const socialTitle = isHome ? siteConfig.title : title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url).href;
+const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.site ?? Astro.url).href;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <meta charset="utf-8" />
@@ -20,7 +31,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 
 {/* Icons / Favicon */}
 <link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" href="/icon.png" type="image" />
+<link rel="icon" href="/icon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="canonical" href={canonicalURL} />
@@ -29,6 +40,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 <meta name="title" content={siteTitle} />
 <meta name="description" content={description} />
 <meta name="author" content={siteConfig.author} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 {/* Theme Colour — matches --theme-bg in :root (light, the default theme).
     ThemeProvider rewrites this at runtime when the toggle switches themes. */}
@@ -36,7 +48,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 
 {/* Open Graph / Facebook */}
 <meta property="og:type" content={articleDate ? "article" : "website"} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={socialTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content={siteConfig.title} />
@@ -49,6 +61,9 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 		<>
 			<meta property="article:author" content={siteConfig.author} />
 			<meta property="article:published_time" content={articleDate} />
+			{articleModifiedDate && (
+				<meta property="article:modified_time" content={articleModifiedDate} />
+			)}
 		</>
 	)
 }
@@ -56,7 +71,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 {/* Twitter */}
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
+<meta property="twitter:title" content={socialTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={socialImageURL} />
 
@@ -68,7 +83,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 
 {/* Webmentions */}
 {
-	siteConfig.webmentions && (
+	siteConfig.webmentions?.link && (
 		<>
 			<link rel="webmention" href={siteConfig.webmentions.link} />
 			{siteConfig.webmentions.pingback && (
@@ -77,5 +92,8 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 		</>
 	)
 }
+
+{/* Structured Data (JSON-LD) */}
+{schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
 
 <meta name="generator" content={Astro.generator} />

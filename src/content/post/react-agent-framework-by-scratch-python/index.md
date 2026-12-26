@@ -23,7 +23,7 @@ ReAct is inspired by the human ability to learn and make decisions by combining 
 
 With this framework, you can implement additional actions that an LLM can take, such as running calculations or searching for specific information in a database, then teach it how to request that those actions are run, and finally feed the results back into the LLM.
 
-![@ReAct_image.png](./ReAct_image.png "ReAct Agent Model")
+![Diagram of the ReAct agent Thought-Action-Observation reasoning loop](./ReAct_image.png "ReAct Agent Model")
 
 <div style="text-align: center;">
 This diagram illustrates the interaction between the Agent, LLM, Tools, and the Environment in the ReAct framework.

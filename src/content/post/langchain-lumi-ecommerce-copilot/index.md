@@ -9,15 +9,24 @@ coverImage:
 tags: ["langgraph", "langchain", "agents", "gen-ai"]
 draft: false
 pinned: true
+faqs:
+  - question: "Why does Lumi use a supervisor and specialist multi-agent architecture instead of a single agent?"
+    answer: "As Lumi added catalog mutations, analytics, store configuration, and support capabilities, a single agent's tool list and system prompt grew too large and tool-selection precision dropped. Splitting into a supervisor graph with domain specialists gave each sub-agent a smaller toolbelt, isolated context, independent prompts, and layered evaluations."
+  - question: "How does Lumi handle feature flags and gradual rollouts for specialist agents?"
+    answer: "Instead of maintaining one static graph with conditional edges, Lumi builds the graph dynamically per request: it starts from a base agent, checks each optional specialist's feature flag for the merchant, attaches only enabled sub-agents and tools, and injects their prompt fragments into the supervisor system prompt before compiling."
+  - question: "How does Lumi manage LangGraph Postgres checkpointing at scale?"
+    answer: "Lumi enables LangGraph's Postgres checkpointer only on the supervisor graph while keeping specialist sub-graphs stateless. A cron job and ETL pipeline archive older conversations out of Postgres into cleaned JSON files in S3 so the operational database stays small."
 ---
 
 *[Originally posted on X.](https://x.com/tadeodonegana/status/2065113803398717909)*
 
+**TL;DR:** Lumi is Tiendanube/Nuvemshop's multi-agent e-commerce copilot for 180,000+ merchants, built on LangGraph with a supervisor-and-specialists architecture, dynamic per-request sub-agent attachment via feature flags, parallel input/output middlewares, verbatim sub-agent response forwarding, supervisor-only Postgres checkpointing, and layered CI evaluations.
+
 At Tiendanube/Nuvemshop we recently rolled out **[Lumi](https://www.nuvemshop.com.br/solucoes/lumi)**, an agentic copilot embedded inside the merchant admin. Lumi sits next to the shop owner while they manage their store: it edits the catalog, answers business questions, and pulls insights from sales, marketing and operations. As of today it is live for 180,000+ merchants across LATAM.
 
-![](./lumi-1.jpg)
+![Lumi chat interface creating a 10% discount coupon (BEMVINDO10) for a Nuvemshop store](./lumi-1.jpg)
 
-![](./lumi-2.jpg)
+![Lumi chat interface listing 163 paid orders ready to ship with a summary table](./lumi-2.jpg)
 
 The whole system is built on top of LangGraph and the broader LangChain ecosystem. This post walks through the design choices we made along the way, the architecture, the optimizations and the mistakes we paid for in production. If you are building something similar, hopefully a few of these are useful.
 
@@ -54,11 +63,11 @@ The [LangChain benchmarking post on multi-agent architectures](https://blog.lang
 - Easier evals: We can evaluate the supervisor's routing decisions separately from each specialist's quality.
 - Isolated Context: Each sub-agent has an isolated context.
 
-![](./lumi-3.png)
+![Multi-agent scaling performance chart comparing single, supervisor, and swarm architectures across distractor domains](./lumi-3.png)
 
 So today Lumi is a supervisor graph that orchestrates a set of specialist sub-agents.
 
-![](./lumi-4.jpg)
+![Lumi architecture diagram showing parallel input middlewares, aggregator, supervisor, and specialist agents for catalog, orders, and discounts](./lumi-4.jpg)
 
 ## Dynamic sub-agent attachment
 
@@ -71,7 +80,7 @@ The flow is roughly:
 1. If the flag is on, attach the specialist node, its tools, and inject its prompt fragment into the supervisor's system prompt (using mustache templates on langsmith).
 1. Compile and run.
 
-![](./lumi-5.png)
+![Flowchart of dynamic sub-agent attachment: base agent checks feature flag and conditionally adds sub-agent, tools, and prompt before building the graph](./lumi-5.png)
 
 The nice side effect is that the supervisor's prompt only ever describes the specialists that are actually attached. The model never sees "you can route to X" when X isn't even in the graph. This shrinks the context, removes a whole class of "agent hallucinated a tool" failures, and makes flag rollouts safe by construction.
 
@@ -91,11 +100,11 @@ For a lot of our specialists, the right behavior is simpler: forward the special
 
 Before:
 
-![](./lumi-6.jpg)
+![LangSmith trace before supervisor optimization showing 42.07s total latency with a 6.17s second supervisor LLM call after catalog agent execution](./lumi-6.jpg)
 
 After:
 
-![](./lumi-7.jpg)
+![LangSmith trace after supervisor optimization showing 33.19s total latency using forward_sub_agent_response to cut the second supervisor call to 1.82s](./lumi-7.jpg)
 
 This single change cut a meaningful slice of end-to-end latency and removed an entire family of "the supervisor rephrased my answer worse than I wrote it" bugs.
 
@@ -125,7 +134,7 @@ Keeping the runtime context out of the checkpointer means we never persist stale
 
 We use LangGraph's Postgres checkpointer for human-in-the-loop and time-travel, but only on the supervisor graph, specialist sub-graphs are stateless and rebuild their context from supervisor inputs. That decision alone removes a huge volume of records per conversation.
 
-![](./lumi-8.png)
+![Chart of Postgres checkpoint table size and record count growing exponentially across up to 120,000 conversations](./lumi-8.png)
 
 The other half of the story is deciding what to do with checkpoints once they age out. We run a cron job that identifies old conversations in the Postgres checkpointer, and then an ETL process takes those conversations and moves them to an S3 bucket, where they are stored as cleaned JSON files that are useful for analysis. This way, the operational database remains small while we retain historical data for analytics. I wrote about the details, the table-growth numbers, and the gotchas in a separate post: *[Scaling LangGraph's Postgres Checkpointer in Production](https://tadeodonegana.com/posts/scaling-langgraph-postgres-checkpointer/)*.
 
@@ -141,7 +150,7 @@ What worked for us:
 - Keep the datasets in the repo: Golden datasets live as CSVs next to the code, version-controlled, with clear strata (catalog actions, analytics questions, support questions, adversarial inputs, etc.). We also have our datasets stored in Langsmith.
 - Run them on every meaningful prompt change: Prompt edits are code changes, they go through PRs and the evals run in CI.
 
-![](./lumi-9.png)
+![CI pipeline checks passing for Lumi including lumi-supervisor-routing-eval, pyright, coverage, test, validate-agent-recursion-limits, and validate-feature-flags](./lumi-9.png)
 
 The trap we fell into early was trying to evaluate the whole graph end-to-end as a single black box. It is tempting because it matches what the user sees, but it makes regressions almost impossible to localize. Layered evals let us know which level broke when something regresses.
 
@@ -153,6 +162,20 @@ LangGraph and the rest of the LangChain stack gave us a lot of room to make thos
 
 A huge thank you to the AI Team at Tiendanube and to Alessandro Paolini, Ignacio Luciani, Juan Scavuzzo, Agustin Parraquini, Juan Fernandez Sosa, Claudio Martinez, Karem Carvalho, Joaquin Tornello and Ignacio Martin. Most of this work was built and shipped together with them. It's been a pleasure working with such an incredible team.
 
-This content is highly inspired by the talk we gave with Alessandro at Langchain Buenos Aires Community meetup, in April 2026.
+This content is highly inspired by the talk we gave with Alessandro at the LangChain Buenos Aires Community meetup in April 2026 (also covered as a real-world production case in [my class on AI agents at UNICEN](/posts/unicen-agents-class/) and listed on [Projects](/projects/)).
 
-![](./lumi-10.jpg)
+![Tadeo Donegana Braunschweig and Alessandro Paolini presenting on LangChain agentic solutions at the LangChain Buenos Aires Community meetup](./lumi-10.jpg)
+
+## Frequently Asked Questions
+
+### Why does Lumi use a supervisor and specialist multi-agent architecture instead of a single agent?
+
+As Lumi added catalog mutations, analytics, store configuration, and support capabilities, a single agent's tool list and system prompt grew too large and tool-selection precision dropped. Splitting into a supervisor graph with domain specialists gave each sub-agent a smaller toolbelt, isolated context, independent prompts, and layered evaluations.
+
+### How does Lumi handle feature flags and gradual rollouts for specialist agents?
+
+Instead of maintaining one static graph with conditional edges, Lumi builds the graph dynamically per request: it starts from a base agent, checks each optional specialist's feature flag for the merchant, attaches only enabled sub-agents and tools, and injects their prompt fragments into the supervisor system prompt before compiling.
+
+### How does Lumi manage LangGraph Postgres checkpointing at scale?
+
+Lumi enables LangGraph's Postgres checkpointer only on the supervisor graph while keeping specialist sub-graphs stateless. A cron job and ETL pipeline archive older conversations out of Postgres into cleaned JSON files in S3 so the operational database stays small. See the full breakdown in [Scaling LangGraph's Postgres Checkpointer in Production](/posts/scaling-langgraph-postgres-checkpointer/).

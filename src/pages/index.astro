@@ -2,7 +2,9 @@
 import PageLayout from "@/layouts/Base";
 import PostPreview from "@/components/blog/PostPreview";
 import SocialList from "@/components/SocialList";
+import { siteConfig } from "@/site-config";
 import { getAllPosts, sortMDByDate } from "@/utils";
+import { getPersonSchema, getWebSiteSchema } from "@/utils";
 
 const MAX_POSTS = 10;
 const MAX_PINNED_POSTS = 3;
@@ -10,28 +12,31 @@ const allPosts = await getAllPosts();
 const sortedPosts = sortMDByDate(allPosts);
 const allPostsByDate = sortedPosts.slice(0, MAX_POSTS);
 const pinnedPosts = sortedPosts.filter((p) => p.data.pinned).slice(0, MAX_PINNED_POSTS);
-
-// Commented out until Projects section is implemented
-/* const cactusTech: Array<{ title: string; desc: string; href: string }> = [
-	{
-		title: "vid2densepose",
-		desc: "Convert your videos to densepose and use it on MagicAnimate.",
-		href: "https://github.com/Flode-Labs/vid2densepose",
-	},
-	// ... other projects
-]; */
 ---
 
-<PageLayout meta={{ title: "Home" }}>
+<PageLayout
+	meta={{
+		title: siteConfig.title,
+		description: siteConfig.description,
+		isHome: true,
+		jsonLd: [getPersonSchema(), getWebSiteSchema()],
+	}}
+>
 	<section>
+		<h1 class="title mb-4">Tadeo Donegana Braunschweig — AI Engineer</h1>
 		<p class="mb-6">
-			AI Engineer. Member of Technical Staff at <a
+			Member of Technical Staff at <a
 				class="cactus-link inline-block"
 				href="https://www.tastelabs.com/"
 				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="Taste Labs">Taste Labs</a
-			>.
+				rel="noopener noreferrer">Taste Labs</a
+			>, building agentic products on the Taste Engine team. Previously I built <a
+				class="cactus-link inline-block"
+				href="/posts/langchain-lumi-ecommerce-copilot/">Lumi</a
+			> for 180,000+ merchants at Tiendanube and worked as a Software Engineer at Lemon. I also teach
+			<a class="cactus-link inline-block" href="/posts/unicen-agents-class/"
+				>AI agents in production at UNICEN</a
+			> and organize tech meetups in Argentina.
 		</p>
 		<SocialList />
 	</section>
@@ -61,31 +66,21 @@ const pinnedPosts = sortedPosts.filter((p) => p.data.pinned).slice(0, MAX_PINNED
 			}
 		</ul>
 	</section>
-	<!-- Projects section TBD -->
-	<!--
-	<section class="mt-8">
-		<h2 class="title mb-4 text-xl">Projects</h2>
-		<ul class="space-y-4 sm:space-y-2">
-			{
-				cactusTech.map(({ href, title, desc }) => (
-					<li>
-						<>
-							<>
-								<a
-									href={href}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="cactus-link inline-block"
-								>
-									{title}
-								</a>
-								:<p class="inline-block sm:mt-2">{desc}</p>
-							</>
-						</>
-					</li>
-				))
-			}
+	<section class="mt-16">
+		<h2 class="title mb-4 text-xl">More</h2>
+		<ul class="space-y-2">
+			<li>
+				<a class="cactus-link inline-block" href="/projects/" data-astro-prefetch>Projects</a> —
+				production systems, open-source tools, and side projects.
+			</li>
+			<li>
+				<a class="cactus-link inline-block" href="/talks/" data-astro-prefetch>Talks &amp; Classes</a> —
+				UNICEN class on AI agents in production, meetups, and YouTube channels.
+			</li>
+			<li>
+				<a class="cactus-link inline-block" href="/about/" data-astro-prefetch>About</a> —
+				background, experience, and education.
+			</li>
 		</ul>
 	</section>
-	-->
 </PageLayout>

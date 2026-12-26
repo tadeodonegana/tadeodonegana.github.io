@@ -2,12 +2,11 @@
 title: "Build and deploy remote MCP servers to AWS EC2"
 description: "Learn how to build and deploy MCP servers to AWS EC2, making them available for remote usage."
 publishDate: "25 Apr 2025"
-updatedDate: "25 Mar 2025"
 coverImage:
   src: "./images/cover.png"
   srcLight: "./images/cover-light.png"
   alt: "A stream of dots travelling along a line into a server that sits inside a dashed perimeter"
-tags: ["model context protocol", "mcp", "gen-ai", "aws", "machine learning ops"]
+tags: ["mcp", "gen-ai", "aws", "mlops"]
 draft: false
 ---
 
@@ -21,7 +20,7 @@ While self-hosting MCP servers is an excellent option for developers, it can pre
 
 However, for organizations needing greater control and security over their MCP lifecycle, hosting an MCP server on private infrastructure becomes crucial.
 
-![@remote_mcp_server](./images/remote_mcp_server.png "remote_mcp_server.png")
+![Architecture diagram of a remote MCP server deployed on AWS EC2](./images/remote_mcp_server.png "Remote MCP server architecture")
 
 Having your own MCP deployment grants you security, compliance, and full lifecycle control—key requirements for enterprise scenarios.
 
@@ -38,7 +37,7 @@ The Model Context Protocol supports two transport mechanisms:
 
 When hosting remotely, SSE is preferred. Clients initiate HTTP POST requests, and the server streams back responses, maintaining a long-lived connection to send ongoing updates.
 
-![@SSE Animation](./images/ssemcp.svg "SSE Animation")
+![Diagram illustrating Server-Sent Events (SSE) communication between an MCP client and remote server](./images/ssemcp.svg "SSE Animation")
 
 We will discuss more about SSE, STDIO, and the recently introduced HTTP transport option in future posts.
 
@@ -187,11 +186,11 @@ Follow these steps to launch your MCP server:
 #### Create an EC2 instance
 
 - Launch a new EC2 Instance via the EC2 Dashboard
-![@Launch a EC2 instance](./images/1.png "Launch a EC2 instance")
+![AWS EC2 console showing the Launch Instance button](./images/1.png "Launch an EC2 instance")
 - Choose Ubuntu AMI and a `t2.micro` instance.
-![@Choose the AMI](./images/2.png "Choose the AMI")
+![Selecting an Amazon Machine Image (AMI) in the AWS EC2 launch wizard](./images/2.png "Choose the AMI")
 - Generate or select an existing key pair.
-![@Choose a key pair](./images/3.png "Choose a key pair")
+![Configuring or creating an SSH key pair for the AWS EC2 instance](./images/3.png "Choose a key pair")
 
 #### Connect and setup dependencies
 
@@ -201,7 +200,7 @@ SSH into your instance:
 ssh -i "your-key.pem" ubuntu@[your-ec2-address]
 ```
 
-![@SSH into your EC2 instance](./images/5.png "SSH into your EC2 instance")
+![AWS EC2 Connect instructions for SSH access to the instance](./images/5.png "SSH into your EC2 instance")
 
 Make sure you used the chmod 400 command to update access on the certificate.
 
@@ -231,13 +230,13 @@ Open port `3000` in your instance's security group to enable external access.
 
 > Right click + Open image in new tab for full resolution
 
-![@Choose a security group](./images/7.png "Choose a security group")
-![@Edit inbound rules](./images/8.png "Edit inbound rules")
-![@Add a new rule](./images/9.png "Add a new rule")
+![Selecting the EC2 instance security group in the AWS console](./images/7.png "Choose a security group")
+![Editing inbound firewall rules on the AWS EC2 security group](./images/8.png "Edit inbound rules")
+![Adding an inbound TCP rule to expose the remote MCP server port on EC2](./images/9.png "Add a new rule")
 
 Note your EC2 Public IPv4 address:
 
-![@EC2 public Ipv4 Address](./images/10.png "EC2 public Ipv4 Address")
+![Locating the public IPv4 address of the EC2 instance in the AWS console](./images/10.png "EC2 public IPv4 address")
 
 ### 3. Testing Remote MCP Server
 
@@ -274,9 +273,9 @@ Now, Claude should recognize the MCP server and respond appropriately to tool re
 
 Let's try with the prompt: "Search the web for Tandil, Buenos Aires"
 
-![@MCP tool on Claude Desktop](./images/11.png "MCP tool on Claude Desktop")
-![@Web search using an MCP tool](./images/12.png "Web search using an MCP tool")
-![@MCP tool results](./images/13.png "MCP tool results")
+![Remote MCP server tool registered and available inside Claude Desktop](./images/11.png "MCP tool on Claude Desktop")
+![Prompting Claude Desktop to invoke the remote web search MCP tool](./images/12.png "Web search using an MCP tool")
+![Web search results returned to Claude Desktop from the remote MCP server on AWS EC2](./images/13.png "MCP tool results")
 
 ## Pros and Cons of SSE
 

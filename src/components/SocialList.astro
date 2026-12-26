@@ -13,7 +13,7 @@ const socialLinks: Array<{
 }> = [
 	{
 		name: "mdi:github",
-		friendlyName: "Github",
+		friendlyName: "GitHub",
 		link: "https://github.com/tadeodonegana",
 	},
 	{
@@ -23,12 +23,17 @@ const socialLinks: Array<{
 	},
 	{
 		name: "mdi:twitter",
-		friendlyName: "Twitter",
-		link: "https://twitter.com/tadeodonegana",
+		friendlyName: "X (Twitter)",
+		link: "https://x.com/tadeodonegana",
+	},
+	{
+		name: "mdi:youtube",
+		friendlyName: "YouTube — El Taller de TD",
+		link: "https://www.youtube.com/@ElTallerDeTD",
 	},
 	{
 		name: "mdi:email",
-		friendlyName: "email",
+		friendlyName: "Email",
 		link: "mailto:tadeodonegana@gmail.com",
 		isWebmention: true,
 	},
@@ -45,7 +50,7 @@ const socialLinks: Array<{
 						class="inline-block p-1 sm:hover:text-link"
 						href={link}
 						target="_blank"
-						rel={`noopener noreferrer ${isWebmention ? "me authn" : ""}`}
+						rel={`noopener noreferrer ${isWebmention ? "me authn" : ""}`.trim()}
 					>
 						<Icon class="h-6 w-6" name={name} aria-hidden="true" focusable="false" />
 						<span class="sr-only">{friendlyName}</span>

@@ -15,7 +15,7 @@ draft: false
 
 I work as an AI Engineer at [Tiendanube](https://www.tiendanube.com/) (Nuvemshop), one of Latin America's largest e-commerce platforms. We already ship agents with LangGraph and Langchain in production, and the LangChain ecosystem is a core part of our stack.
 
-![@nube_agent_cli](./nube-agent-cli.jpeg "Nube Agent CLI")
+![nube-agent CLI interface managing a Tiendanube store](./nube-agent-cli.jpeg "Nube Agent CLI")
 
 When [Deep Agents](https://blog.langchain.com/deep-agents/) dropped, I wanted to see what it adds on top of what we already use, so i decided to build something.
 I picked our own domain as the learning exercise: Tiendanube store management. Products with variants, multilingual content, orders, coupons, customers, content pages, a lot of surface area and a real test for any agent framework with harness.
@@ -70,7 +70,7 @@ SUBAGENTS = [
 
 The key insight: each sub-agent only sees its own tools. The catalog manager doesn't know about coupons, the order manager doesn't know about products. Deep Agents handles the routing.
 
-![@nube_agent_cli_subagents](./sub-agent-architecture-deep-agents.jpeg "Nube Agent CLI Subagents")
+![Sub-agent architecture diagram in LangChain Deep Agents for nube-agent](./sub-agent-architecture-deep-agents.jpeg "Nube Agent CLI Subagents")
 
 ## Human-in-the-Loop
 
@@ -86,13 +86,13 @@ agent = create_deep_agent(
 I set this up, tested a delete, and... the product was gone. No interrupt. No confirmation. Silently executed.
 This is because interrupt_on on the main agent does not propagate to user-defined sub-agents. It only applies to tools called directly by the main agent. My destructive tools live on domain-specific sub-agents (delete_product is on catalog-manager, for example), so the interrupt never fired.
 
-![@nube_agent_cli_interrupt](./human-in-the-loop-flow-langchain.jpeg "Nube Agent Human in the Loop")
+![Human-in-the-loop interrupt flow diagram in LangChain Deep Agents](./human-in-the-loop-flow-langchain.jpeg "Nube Agent Human in the Loop")
 
 The fix was to  declare interrupt_on inside each sub_agent, and everything worked perfectly.
 
 When a sub-agent tries to call delete_product, the HumanInTheLoopMiddleware fires after the LLM decides to call the tool but *before* it executes. The graph pauses with interrupt(), and control returns to the CLI:
 
-![@nube_agent_cli_interrupt_memory](./interrupt-langchain-cli.png "Nube Agent CLI Interrupt Memory")
+![Terminal screenshot showing a human-in-the-loop interrupt prompt in nube-agent CLI](./interrupt-langchain-cli.png "Nube Agent CLI Interrupt Memory")
 
 Another important thing is to key your resume payload by interrupt ID, this is useful when you can get concurrent interrupts from different agents in the same turn (subagents!). The id-keyed pattern is the only approach that handles this correctly.
 
@@ -118,7 +118,7 @@ agent = create_deep_agent(
 
 The default path goes to StateBackend (conversation-scoped, great for scratch work). The /memories/ path goes to StoreBackend backed by InMemoryStore (persists across turns, lost on restart, in production something else would be needed, for example PostgresStore).
 
-![@nube_agent_cli_memory](./composite-backend-langchain-deepagents.jpeg "Nube Agent CLI Memory")
+![Composite backend memory architecture diagram in LangChain Deep Agents](./composite-backend-langchain-deepagents.jpeg "Nube Agent CLI Memory")
 
 When a user says "remember that i like  to be called Tade", the agent calls write_file("/memories/nickname", "Tade")`. The CompositeBackend matches the prefix and routes it to the store. Next turn, the agent reads it back. No custom code needed.
 

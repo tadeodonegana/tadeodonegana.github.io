@@ -23,7 +23,7 @@ Using agents when you don't need to is like using a Ferrari to go to the grocery
 
 Below you can find an image from [Langchain's documentation](https://langchain-ai.github.io/langgraph/tutorials/workflows/) that nicely illustrates the difference between workflows and agents:
 
-![@Workflows vs. Agents](./agent_workflow.png "Workflows vs. Agents")
+![Diagram comparing deterministic workflows and autonomous AI agents](./agent_workflow.png "Workflows vs. Agents")
 
 ## Simplicity is the ultimate sophistication
 

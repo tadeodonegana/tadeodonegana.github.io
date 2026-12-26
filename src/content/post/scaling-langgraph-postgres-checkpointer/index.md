@@ -9,7 +9,18 @@ coverImage:
 tags: ["langgraph", "langchain", "memory"]
 draft: false
 pinned: true
+faqs:
+  - question: "Does the open-source LangGraph Postgres Checkpointer include built-in TTL?"
+    answer: "No. Neither the open-source LangGraph Postgres Checkpointer nor Postgres itself provides native TTL out of the box. At Tiendanube, we implemented a custom TTL using a recurring cron job that deletes expired rows from checkpoint_blobs, checkpoint_writes, and checkpoints based on timestamps in a master conversations table."
+  - question: "How many Postgres records does a typical LangGraph multi-agent conversation generate?"
+    answer: "In our production setup at Tiendanube (120,000+ conversations per week), an average conversation of two messages and three tool calls generates roughly 93 records across the four LangGraph checkpointer tables."
+  - question: "How do you delete old LangGraph checkpoints in Postgres without locking production tables?"
+    answer: "We partition the checkpointer tables by thread_id using pg_partman and run deletion jobs on isolated partitions so cleanup operations do not lock active production traffic."
+  - question: "Should every sub-agent in a LangGraph multi-agent system have its own checkpointer?"
+    answer: "No. We compile the checkpointer only into the supervisor graph and keep specialist sub-graphs stateless. Because interrupt() calls propagate up to the nearest ancestor with a checkpointer, sub-graphs invoked as supervisor tools rarely need their own checkpoint persistence."
 ---
+
+**TL;DR:** To run LangGraph's open-source Postgres Checkpointer at 120,000+ weekly conversations for [Lumi](/posts/langchain-lumi-ecommerce-copilot/) at Tiendanube, we manage checkpointer tables via Alembic in CI/CD, partition tables with `pg_partman` to run lock-free TTL purges, archive conversations weekly to S3 as clean JSON, and attach the checkpointer only to the supervisor graph while keeping specialist sub-graphs stateless.
 
 In this blog post I'm going to walk through how we work with the LangGraph Postgres Checkpointer inside Tiendanube, and the improvements we built to make checkpoint persistence more efficient and scalable.
 
@@ -19,13 +30,13 @@ Before explaining why we need a checkpointer, let's understand what it is. As an
 
 This unlocks a lot of interesting capabilities, like human-in-the-loop, which lets us pause the agent at key points, review what a person did, and resume from exactly where it left off without losing context. Another key feature it opens the door to is time travel: you query the history of "saved games", travel to a past moment, change something, and continue forward creating a new branch. Ideal for "branching" from a point and changing the future behavior.
 
-![@checkpointer_architecture](./checkpointer-arch.jpeg "LangGraph Postgres Checkpointer in production")
+![Architecture diagram of LangGraph Postgres Checkpointer in production with TTL and S3 cold archival](./checkpointer-arch.jpeg "LangGraph Postgres Checkpointer in production")
 
 <div style="text-align: center;">
 <em>Figure 1. Architecture diagram of LangGraph Postgres Checkpointer: agent nodes persist state to Postgres tables, enabling HITL and time travel, with TTL and S3 cold archival (our implementation).</em>
 </div>
 
-At Tiendanube we developed an agentic solution that allows e-commerce management in a conversational way, a copilot so our merchants can perform operations easily inside the admin panel by communicating purely in natural language. The multi-agent system that powers this product under the hood is built entirely on LangGraph, the low-level framework developed by LangChain for building agents.
+At Tiendanube we developed [Lumi](/posts/langchain-lumi-ecommerce-copilot/), an agentic solution that allows e-commerce management in a conversational way, a copilot so our merchants can perform operations easily inside the admin panel by communicating purely in natural language. The multi-agent system that powers this product under the hood is built entirely on LangGraph, the low-level framework developed by LangChain for building agents.
 
 This agentic product requires certain capabilities that we can only get by using LangGraph's checkpoint system: the ones mentioned above (HITL, time travel, etc.) and, of course, long-term memory for the agent, where we persist every interaction. That's why we decided to move forward with this functionality. The decision to use Postgres came from the fact that we already had a Postgres database instance running alongside our service, and alternatives like Redis weren't viable for storing checkpoints since we use Valkey as the internal alternative, and it doesn't have a checkpointer saver implemented (yet).
 
@@ -37,7 +48,7 @@ To put the problem in numbers: an average conversation, using our multi-agent sy
 
 After a week of testing in a staging environment with controlled traffic, the `checkpoint_blobs` table grew up to 56 MB with almost 18,000 records. You can imagine (or infer) the growth seen in production with nearly 120,000 weekly conversations.
 
-![@checkpoint_growth_vs_conversations](./checkpointer-exponential.png "Checkpoint growth vs conversations")
+![Chart showing exponential growth of Postgres checkpoint table size as conversations scale up to 120,000](./checkpointer-exponential.png "Checkpoint growth vs conversations")
 
 <div style="text-align: center;">
 <em>Figure 2. Checkpoint table size as the volume of conversations grows. Without a TTL or archival mechanism, the curve trends sharply upward as production traffic accumulates.</em>
@@ -73,7 +84,7 @@ The deletion runs on isolated database partitions, since we use partman to parti
 
 On top of the deletion, every week we run an ETL process that pulls the latest conversations from the database and ships them to an S3 bucket for cold storage, for historical and analytical purposes. Before landing in the S3 bucket, the conversations go through a transformation and cleanup process where `HumanMessage`, `AIMessage` and `ToolMessage` are extracted into a JSON file along with essential metadata such as timestamps and the conversation title.
 
-![@checkpointer_lifecycle](./checkpointer-lifecycle.png "Checkpointer lifecycle: Agent → Postgres → S3 warm storage")
+![Diagram of the checkpoint lifecycle from LangGraph agent to Postgres hot state and weekly ETL archival to S3 storage](./checkpointer-lifecycle.png "Checkpointer lifecycle: Agent → Postgres → S3 warm storage")
 
 <div style="text-align: center;">
 <em>Figure 3. Lifecycle of a checkpoint at Tiendanube. The agent writes to Postgres for hot, operational state; a weekly ETL extracts the conversation, transforms it into a clean JSON, and ships it to S3 for warm/cold storage.</em>
@@ -91,7 +102,7 @@ In this product, the checkpointer is compiled only into the supervisor's graph, 
 
 The criteria we use to decide where to apply the checkpointer boils down to three questions, which we recommend asking before compiling any graph with a saver:
 
-![@rules_to_use_checkpointer](./rules-to-use-langchain-checkpointer.png "Decision tree for when to use a LangGraph checkpointer")
+![Decision tree for deciding which graphs and sub-graphs need a LangGraph checkpointer](./rules-to-use-langchain-checkpointer.png "Decision tree for when to use a LangGraph checkpointer")
 
 <div style="text-align: center;">
 <em>Figure 4. Decision tree we apply before compiling any graph with a checkpointer. If the graph doesn't need persisted state, keep it stateless; if it does, decide the granularity based on what is required.</em>
@@ -132,3 +143,20 @@ We're still exploring this solution, but no doubt much of what's discussed above
 --- 
 
 A huge thank you to Lucas Petralli and Alessandro Paolini for taking the time to review this post — their feedback made it much sharper.
+## Frequently Asked Questions
+
+### Does the open-source LangGraph Postgres Checkpointer include built-in TTL?
+
+No. Neither the open-source LangGraph Postgres Checkpointer nor Postgres itself provides native TTL out of the box. At Tiendanube, we implemented a custom TTL using a recurring cron job that deletes expired rows from `checkpoint_blobs`, `checkpoint_writes`, and `checkpoints` based on timestamps in a master `conversations` table.
+
+### How many Postgres records does a typical LangGraph multi-agent conversation generate?
+
+In our production setup at Tiendanube (120,000+ conversations per week), an average conversation of two messages and three tool calls generates roughly 93 records across the four LangGraph checkpointer tables.
+
+### How do you delete old LangGraph checkpoints in Postgres without locking production tables?
+
+We partition the checkpointer tables by `thread_id` using `pg_partman` and run deletion jobs on isolated partitions so cleanup operations do not lock active production traffic.
+
+### Should every sub-agent in a LangGraph multi-agent system have its own checkpointer?
+
+No. We compile the checkpointer only into the supervisor graph and keep specialist sub-graphs stateless. Because `interrupt()` calls propagate up to the nearest ancestor with a checkpointer, sub-graphs invoked as supervisor tools rarely need their own checkpoint persistence. You can read more about the full multi-agent architecture in [How we use LangChain to power Lumi for 180k+ merchants](/posts/langchain-lumi-ecommerce-copilot/) and [my class on AI agents at UNICEN](/posts/unicen-agents-class/).

@@ -5,6 +5,8 @@ import BaseLayout from "./Base.astro";
 import BlogHero from "@/components/blog/Hero";
 import TOC from "@/components/blog/TOC";
 import WebMentions from "@/components/blog/webmentions/index";
+import { getBlogPostingSchema, getFaqSchema } from "@/utils";
+import type { JsonLd } from "@/types";
 
 interface Props {
 	post: CollectionEntry<"post">;
@@ -12,15 +14,45 @@ interface Props {
 
 const { post } = Astro.props;
 const {
-	data: { title, description, ogImage, publishDate, updatedDate },
+	data: { title, description, ogImage, publishDate, updatedDate, tags, faqs },
 	slug,
 } = post;
 const socialImage = ogImage ?? `/og-image/${slug}.png`;
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
+const articleDate = publishDate.toISOString();
+const articleModifiedDate = (updatedDate ?? publishDate).toISOString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(socialImage, Astro.site).href;
+
+const jsonLd: JsonLd[] = [
+	getBlogPostingSchema({
+		title,
+		description,
+		publishDate,
+		updatedDate,
+		canonicalUrl,
+		imageUrl,
+		tags,
+	}),
+];
+
+if (faqs && faqs.length > 0) {
+	jsonLd.push(getFaqSchema(faqs));
+}
+
 const { headings } = await post.render();
 ---
 
-<BaseLayout meta={{ title, description, articleDate, ogImage: socialImage }} wideFooter>
+<BaseLayout
+	meta={{
+		title,
+		description,
+		articleDate,
+		articleModifiedDate,
+		ogImage: socialImage,
+		jsonLd,
+	}}
+	wideFooter
+>
 	<div class="gap-x-10 lg:flex lg:items-start xl:-mx-32">
 		{!!headings.length && <TOC headings={headings} />}
 		<article class="flex-grow break-words" data-pagefind-body>
