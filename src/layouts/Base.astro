@@ -15,7 +15,16 @@ interface Props {
 }
 
 const {
-	meta: { title, description = siteConfig.description, ogImage, articleDate },
+	meta: {
+		title,
+		description = siteConfig.description,
+		ogImage,
+		articleDate,
+		articleModifiedDate,
+		noindex,
+		isHome,
+		jsonLd,
+	},
 	wideFooter = false,
 } = Astro.props;
 ---
@@ -23,7 +32,16 @@ const {
 <html lang={siteConfig.lang}>
 	<head>
 		<GoogleAnalytics id="G-HW82YMG4NZ" />
-		<BaseHead title={title} description={description} ogImage={ogImage} articleDate={articleDate} />
+		<BaseHead
+			title={title}
+			description={description}
+			ogImage={ogImage}
+			articleDate={articleDate}
+			articleModifiedDate={articleModifiedDate}
+			noindex={noindex}
+			isHome={isHome}
+			jsonLd={jsonLd}
+		/>
 	</head>
 	<body>
 		<ThemeProvider />

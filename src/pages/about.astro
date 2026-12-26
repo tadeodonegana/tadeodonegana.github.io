@@ -1,9 +1,12 @@
 ---
 import PageLayout from "@/layouts/Base";
+import { getPersonSchema, getWebSiteSchema } from "@/utils";
 
 const meta = {
 	title: "About",
-	description: "Member of Technical Staff at Taste Labs.",
+	description:
+		"About Tadeo Donegana Braunschweig: AI Engineer at Taste Labs, ex-Tiendanube and Lemon, UNICEN lecturer on production AI agents, and meetup organizer.",
+	jsonLd: [getPersonSchema(), getWebSiteSchema()],
 };
 ---
 
@@ -11,15 +14,22 @@ const meta = {
 	<div class="space-y-6">
 		<h1 class="title">About</h1>
 		<p>
-			Member of Technical Staff at <a
+			I'm <strong>Tadeo Donegana Braunschweig</strong>, an AI Engineer and Member of Technical Staff
+			at <a
 				class="cactus-link inline-block"
 				href="https://www.tastelabs.com/"
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label="github repository">Taste Labs</a
-			>.
+				aria-label="Taste Labs">Taste Labs</a
+			>, working on agentic products on the Taste Engine team. Previously, I built <a
+				class="cactus-link inline-block"
+				href="/posts/langchain-lumi-ecommerce-copilot/">Lumi</a
+			>, an agentic e-commerce copilot for 180,000+ merchants at Tiendanube, and worked as a Software
+			Engineer at Lemon. I hold a BSc in Artificial Intelligence (Cum Laude) from Universidad de
+			Palermo.
 		</p>
-		<p class="mb-4 text-xl font-semibold">Experience</p>
+
+		<h2 class="mb-4 text-xl font-semibold">Experience</h2>
 		<div class="space-y-6">
 			{
 				[
@@ -28,14 +38,15 @@ const meta = {
 						endDate: "Present",
 						role: "Member of Technical Staff",
 						company: "Taste Labs",
-						description: "5th engineer. Working on agentic products.",
+						description: "5th engineer. Working on agentic products on the Taste Engine team.",
 					},
 					{
 						startDate: "Jul 2025",
 						endDate: "Jun 2026",
 						role: "Artificial Intelligence Engineer",
 						company: "Tiendanube",
-						description: "Building AI agents for more than 180,000 merchants in all Latin America.",
+						description:
+							'Building AI agents (<a href="/posts/langchain-lumi-ecommerce-copilot/" class="cactus-link inline-block">Lumi</a>) for more than 180,000 merchants across Latin America.',
 					},
 					{
 						startDate: "Mar 2024",
@@ -51,7 +62,7 @@ const meta = {
 						role: "Software Engineer",
 						company: "Lemon Cash",
 						description:
-							"Developed internal tools for the engineering team. Automated processes leveraging generative AI.",
+							"Developed internal tools for the engineering team and automated processes leveraging generative AI. Promoted to Semi Senior in March 2025.",
 					},
 					{
 						startDate: "Jul 2023",
@@ -59,7 +70,7 @@ const meta = {
 						role: "Research Assistant",
 						company: "University of Palermo",
 						description:
-							"I was part of a research team focused on detecting cyber attacks —such as DDoS, DoS, and brute force attacks— using traditional machine learning techniques.",
+							"Part of a research team focused on detecting cyber attacks — such as DDoS, DoS, and brute force attacks — using traditional machine learning techniques.",
 					},
 					{
 						startDate: "Aug 2022",
@@ -67,7 +78,7 @@ const meta = {
 						role: "Data Analyst",
 						company: "KUDO",
 						description:
-							"I was responsible for developing several Tableau dashboards for various internal teams. I was also in charge of developing, maintaining, and deploying machine learning systems for the data science team.",
+							"Developed Tableau dashboards for internal teams and maintained and deployed machine learning systems for the data science team.",
 					},
 				].map((experience) => (
 					<div class="flex flex-col gap-2">
@@ -89,7 +100,8 @@ const meta = {
 				))
 			}
 		</div>
-		<p class="mb-4 text-xl font-semibold">Education</p>
+
+		<h2 class="mb-4 text-xl font-semibold">Education</h2>
 		<div class="space-y-6">
 			{
 				[
@@ -97,7 +109,7 @@ const meta = {
 						startDate: "Mar 2020",
 						endDate: "Dec 2025",
 						degree: "BSc in Artificial Intelligence",
-						institution: "University of Palermo",
+						institution: "Universidad de Palermo",
 						description: "Cum Laude",
 					},
 				].map((education) => (
@@ -117,22 +129,61 @@ const meta = {
 				))
 			}
 		</div>
-		<div class="mt-12">
-			<p>
-				Find me on <a
+
+		<h2 class="mb-4 text-xl font-semibold">Teaching &amp; Community</h2>
+		<ul class="list-disc space-y-2 ps-5">
+			<li>
+				<strong>UNICEN:</strong> I give classes on <a
 					class="cactus-link inline-block"
-					href="https://www.linkedin.com/in/tadeo-donegana-braunschweig/"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="github repository">LinkedIn</a
-				> or download my <a
+					href="/posts/unicen-agents-class/">building AI agents in production</a
+				> covering workflows, MCP, observability, evals, multi-agent architectures, and guardrails.
+			</li>
+			<li>
+				<strong>Meetups:</strong> I organize tech meetups in Argentina and co-presented our production
+				LangGraph work at the LangChain Buenos Aires Community meetup in April 2026. See <a
 					class="cactus-link inline-block"
-					href="https://www.linkedin.com/in/tadeo-donegana-braunschweig/"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="github repository">Curriculum Vitae</a
-				> to learn more about my experience.
-			</p>
-		</div>
+					href="/talks/">Talks &amp; Classes</a
+				>.
+			</li>
+			<li>
+				<strong>Projects:</strong> See selected production systems, open-source tools, and side
+				projects on <a class="cactus-link inline-block" href="/projects/">Projects</a>.
+			</li>
+		</ul>
+
+		<h2 class="mb-4 text-xl font-semibold">Profiles</h2>
+		<p>
+			Connect with me or view my full background on <a
+				class="cactus-link inline-block"
+				href="https://www.linkedin.com/in/tadeo-donegana-braunschweig/"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="LinkedIn profile">LinkedIn</a
+			>, <a
+				class="cactus-link inline-block"
+				href="https://github.com/tadeodonegana"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="GitHub profile">GitHub</a
+			>, <a
+				class="cactus-link inline-block"
+				href="https://x.com/tadeodonegana"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="X profile">X</a
+			>, and YouTube (<a
+				class="cactus-link inline-block"
+				href="https://www.youtube.com/@ElTallerDeTD"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="El Taller de TD on YouTube">El Taller de TD</a
+			> and <a
+				class="cactus-link inline-block"
+				href="https://www.youtube.com/@tadeodonegana"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Tadeo Donegana on YouTube">@tadeodonegana</a
+			>).
+		</p>
 	</div>
 </PageLayout>

@@ -21,11 +21,17 @@ export type PaginationLink = {
 	srLabel?: string;
 };
 
+export type JsonLd = Record<string, unknown>;
+
 export type SiteMeta = {
 	title: string;
 	description?: string;
 	ogImage?: string | undefined;
 	articleDate?: string | undefined;
+	articleModifiedDate?: string | undefined;
+	noindex?: boolean;
+	isHome?: boolean;
+	jsonLd?: JsonLd | JsonLd[];
 };
 
 /** Webmentions */

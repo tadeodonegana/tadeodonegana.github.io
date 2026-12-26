@@ -1,0 +1,29 @@
+# Tadeo Donegana Braunschweig
+
+> AI Engineer and Member of Technical Staff at Taste Labs, working on agentic products on the Taste Engine team. Previously built Lumi (an agentic e-commerce copilot for 180,000+ merchants) at Tiendanube and worked as a Software Engineer at Lemon. Teaches AI agents in production at UNICEN and organizes tech meetups in Argentina. BSc in Artificial Intelligence (Cum Laude), Universidad de Palermo.
+
+## Core Pages
+
+- [Home](https://tadeodonegana.com/): Overview, pinned technical writing, and recent posts.
+- [About](https://tadeodonegana.com/about/): Full biography, work experience, education, teaching, and community work.
+- [Blog](https://tadeodonegana.com/posts/): Archive of technical articles on AI agents, LangGraph, MCP, and engineering.
+- [Projects](https://tadeodonegana.com/projects/): Production systems, open-source tools, and side projects.
+- [Talks & Classes](https://tadeodonegana.com/talks/): University classes, meetup talks, and YouTube channels.
+
+## Blog Posts
+
+- [Agents in production: my class at UNICEN](https://tadeodonegana.com/posts/unicen-agents-class/): 64-minute class covering workflows, MCP, observability, evals, multi-agent architectures, guardrails, and Lumi.
+- [How we use LangChain to power Lumi for 180k+ merchants](https://tadeodonegana.com/posts/langchain-lumi-ecommerce-copilot/): Production architecture of Tiendanube's multi-agent e-commerce copilot built on LangGraph.
+- [Scaling LangGraph's Postgres Checkpointer in Production](https://tadeodonegana.com/posts/scaling-langgraph-postgres-checkpointer/): Managing unbounded checkpoint table growth at 120,000+ weekly conversations with TTL, partitioning, and S3 cold storage.
+- [Building a Store Management CLI with Langchain Deep Agents](https://tadeodonegana.com/posts/langchain-deepagents-cli-agent/): Building nube-agent, a CLI to manage Tiendanube/Nuvemshop stores with sub-agents, human-in-the-loop, and memory.
+- [Build and deploy remote MCP servers to AWS EC2](https://tadeodonegana.com/posts/deploy-mcp-server-remote-aws/): Step-by-step guide to building and deploying remote Model Context Protocol servers on AWS EC2.
+- [Building Effective Agents: My notes on Anthropic's Post](https://tadeodonegana.com/posts/building-agents-my-notes/): Practical notes and key takeaways from Anthropic's guide on designing effective agent workflows.
+- [ReAct Agent framework: Agents before they were cool](https://tadeodonegana.com/posts/react-agent-framework-by-scratch-python/): Implementing the ReAct reasoning-and-acting agent pattern from scratch in Python.
+
+## Official Profiles
+
+- GitHub: https://github.com/tadeodonegana
+- X (Twitter): https://x.com/tadeodonegana
+- LinkedIn: https://www.linkedin.com/in/tadeo-donegana-braunschweig/
+- YouTube (El Taller de TD): https://www.youtube.com/@ElTallerDeTD
+- YouTube (@tadeodonegana): https://www.youtube.com/@tadeodonegana
