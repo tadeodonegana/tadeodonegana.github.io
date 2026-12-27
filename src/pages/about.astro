@@ -14,19 +14,13 @@ const meta = {
 	<div class="space-y-6">
 		<h1 class="title">About</h1>
 		<p>
-			I'm <strong>Tadeo Donegana Braunschweig</strong>, an AI Engineer and Member of Technical Staff
-			at <a
+			Member of Technical Staff at <a
 				class="cactus-link inline-block"
 				href="https://www.tastelabs.com/"
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label="Taste Labs">Taste Labs</a
-			>, working on agentic products on the Taste Engine team. Previously, I built <a
-				class="cactus-link inline-block"
-				href="/posts/langchain-lumi-ecommerce-copilot/">Lumi</a
-			>, an agentic e-commerce copilot for 180,000+ merchants at Tiendanube, and worked as a Software
-			Engineer at Lemon. I hold a BSc in Artificial Intelligence (Cum Laude) from Universidad de
-			Palermo.
+			>.
 		</p>
 
 		<h2 class="mb-4 text-xl font-semibold">Experience</h2>
@@ -38,47 +32,64 @@ const meta = {
 						endDate: "Present",
 						role: "Member of Technical Staff",
 						company: "Taste Labs",
-						description: "5th engineer. Working on agentic products on the Taste Engine team.",
+						intro:
+							"I build the agents behind the Taste Engine, which extract brand design systems from websites and other media assets.",
+						bullets: [
+							"Build evals and agent harnesses that improve the agents design output.",
+							"Deploy agents to 100+ B2B customers.",
+						],
 					},
 					{
 						startDate: "Jul 2025",
 						endDate: "Jun 2026",
 						role: "Artificial Intelligence Engineer",
 						company: "Tiendanube",
-						description:
-							'Building AI agents (<a href="/posts/langchain-lumi-ecommerce-copilot/" class="cactus-link inline-block">Lumi</a>) for more than 180,000 merchants across Latin America.',
+						intro: "I worked on Tiendanube's AI agents for merchants across LATAM.",
+						bullets: [
+							'Helped architect and build <a href="/posts/langchain-lumi-ecommerce-copilot/" class="cactus-link inline-block">Lumi</a>, an agentic e-commerce copilot that is live for 180,000+ merchants.',
+							"Developed and maintained the Tiendanube MCP server, which serves thousands of requests every day.",
+							"Scaled production LangGraph agents to 120,000+ conversations per week. Reduced cost and latency, and set up observability.",
+						],
 					},
 					{
 						startDate: "Mar 2024",
 						endDate: "May 2026",
 						role: "Co-founder",
 						company: "Roomix",
-						description:
+						intro:
 							'Empty rooms were killing sales, not anymore. <a href="https://roomix.ai/" target="_blank" rel="noopener noreferrer" class="cactus-link inline-block">roomix.ai</a>',
+						bullets: [],
 					},
 					{
 						startDate: "Aug 2023",
 						endDate: "Jul 2025",
 						role: "Software Engineer",
 						company: "Lemon Cash",
-						description:
-							"Developed internal tools for the engineering team and automated processes leveraging generative AI. Promoted to Semi Senior in March 2025.",
+						bullets: [
+							"Built LangChain workflows that automate operations work, and customer-facing conversational agents.",
+							"Built the Lemon Cash MCP server.",
+							"Built and deployed backend microservices and APIs.",
+						],
 					},
 					{
 						startDate: "Jul 2023",
 						endDate: "Nov 2024",
 						role: "Research Assistant",
 						company: "University of Palermo",
-						description:
-							"Part of a research team focused on detecting cyber attacks — such as DDoS, DoS, and brute force attacks — using traditional machine learning techniques.",
+						bullets: [
+							"Trained ML models that detect cyber attacks (DDoS, DoS, brute force) on IoT devices for an academic paper.",
+							"Worked with senior researchers from Universidad de Palermo and Tecnológico de Monterrey.",
+						],
 					},
 					{
 						startDate: "Aug 2022",
 						endDate: "Jun 2023",
 						role: "Data Analyst",
 						company: "KUDO",
-						description:
-							"Developed Tableau dashboards for internal teams and maintained and deployed machine learning systems for the data science team.",
+						bullets: [
+							"Built Tableau analyses for the finance team to cut costs and raise revenue margins.",
+							"Trained ML models to predict churn.",
+						],
 					},
 				].map((experience) => (
 					<div class="flex flex-col gap-2">
@@ -91,10 +102,19 @@ const meta = {
 									{experience.startDate} - {experience.endDate}
 								</span>
 							</div>
-							<p
-								class="text-xs text-gray-600 dark:text-gray-400"
-								set:html={experience.description}
-							/>
+							{experience.intro && (
+								<p
+									class="text-xs text-gray-600 dark:text-gray-400"
+									set:html={experience.intro}
+								/>
+							)}
+							{experience.bullets && experience.bullets.length > 0 && (
+								<ul class="list-disc space-y-1 ps-4 text-xs text-gray-600 marker:text-gray-400 dark:text-gray-400 dark:marker:text-gray-500">
+									{experience.bullets.map((bullet) => (
+										<li set:html={bullet} />
+									))}
+								</ul>
+							)}
 						</div>
 					</div>
 				))
@@ -130,60 +150,5 @@ const meta = {
 			}
 		</div>
 
-		<h2 class="mb-4 text-xl font-semibold">Teaching &amp; Community</h2>
-		<ul class="list-disc space-y-2 ps-5">
-			<li>
-				<strong>UNICEN:</strong> I give classes on <a
-					class="cactus-link inline-block"
-					href="/posts/unicen-agents-class/">building AI agents in production</a
-				> covering workflows, MCP, observability, evals, multi-agent architectures, and guardrails.
-			</li>
-			<li>
-				<strong>Meetups:</strong> I organize tech meetups in Argentina and co-presented our production
-				LangGraph work at the LangChain Buenos Aires Community meetup in April 2026. See <a
-					class="cactus-link inline-block"
-					href="/talks/">Talks &amp; Classes</a
-				>.
-			</li>
-			<li>
-				<strong>Projects:</strong> See selected production systems, open-source tools, and side
-				projects on <a class="cactus-link inline-block" href="/projects/">Projects</a>.
-			</li>
-		</ul>
-
-		<h2 class="mb-4 text-xl font-semibold">Profiles</h2>
-		<p>
-			Connect with me or view my full background on <a
-				class="cactus-link inline-block"
-				href="https://www.linkedin.com/in/tadeo-donegana-braunschweig/"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="LinkedIn profile">LinkedIn</a
-			>, <a
-				class="cactus-link inline-block"
-				href="https://github.com/tadeodonegana"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="GitHub profile">GitHub</a
-			>, <a
-				class="cactus-link inline-block"
-				href="https://x.com/tadeodonegana"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="X profile">X</a
-			>, and YouTube (<a
-				class="cactus-link inline-block"
-				href="https://www.youtube.com/@ElTallerDeTD"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="El Taller de TD on YouTube">El Taller de TD</a
-			> and <a
-				class="cactus-link inline-block"
-				href="https://www.youtube.com/@tadeodonegana"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="Tadeo Donegana on YouTube">@tadeodonegana</a
-			>).
-		</p>
 	</div>
 </PageLayout>

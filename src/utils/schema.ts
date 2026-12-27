@@ -30,7 +30,6 @@ export function getPersonSchema(): JsonLd {
 			"https://github.com/tadeodonegana",
 			"https://www.linkedin.com/in/tadeo-donegana-braunschweig/",
 			"https://x.com/tadeodonegana",
-			"https://www.youtube.com/@ElTallerDeTD",
 			"https://www.youtube.com/@tadeodonegana",
 			"https://www.tastelabs.com/",
 		],
