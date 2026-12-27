@@ -5,10 +5,8 @@
 ## Core Pages
 
 - [Home](https://tadeodonegana.com/): Overview, pinned technical writing, and recent posts.
-- [About](https://tadeodonegana.com/about/): Full biography, work experience, education, teaching, and community work.
+- [About](https://tadeodonegana.com/about/): Full biography, work experience, and education.
 - [Blog](https://tadeodonegana.com/posts/): Archive of technical articles on AI agents, LangGraph, MCP, and engineering.
-- [Projects](https://tadeodonegana.com/projects/): Production systems, open-source tools, and side projects.
-- [Talks & Classes](https://tadeodonegana.com/talks/): University classes, meetup talks, and YouTube channels.
 
 ## Blog Posts
 
@@ -25,5 +23,4 @@
 - GitHub: https://github.com/tadeodonegana
 - X (Twitter): https://x.com/tadeodonegana
 - LinkedIn: https://www.linkedin.com/in/tadeo-donegana-braunschweig/
-- YouTube (El Taller de TD): https://www.youtube.com/@ElTallerDeTD
 - YouTube (@tadeodonegana): https://www.youtube.com/@tadeodonegana

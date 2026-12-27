@@ -16,7 +16,7 @@ draft: false
 
 Model Context Protocol (MCP) servers are rapidly gaining popularity—and for good reason. Since their launch by Anthropic [last November](https://www.anthropic.com/news/model-context-protocol), numerous cool MCP servers have emerged, enabling Large Language Models (LLMs) to seamlessly connect with external tools, data sources, and custom logic, greatly enhancing their contextual understanding and capabilities.
 
-While self-hosting MCP servers is an excellent option for developers, it can present a significant barrier to entry for individuals. To address this, platforms like **Smithery**—which we covered in our previous post, [MCP with Cursor: Improve development productivity](https://tadeodonegana.com/posts/how-to-add-mcp-server-cursor/)—offer easy-to-use registries of hosted MCP servers.
+While self-hosting MCP servers is an excellent option for developers, it can present a significant barrier to entry for individuals. To address this, platforms like **Smithery** offer easy-to-use registries of hosted MCP servers.
 
 However, for organizations needing greater control and security over their MCP lifecycle, hosting an MCP server on private infrastructure becomes crucial.
 

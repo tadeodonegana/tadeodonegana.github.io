@@ -23,20 +23,14 @@ const pinnedPosts = sortedPosts.filter((p) => p.data.pinned).slice(0, MAX_PINNED
 	}}
 >
 	<section>
-		<h1 class="title mb-4">Tadeo Donegana Braunschweig — AI Engineer</h1>
 		<p class="mb-6">
-			Member of Technical Staff at <a
+			AI Engineer. Member of Technical Staff at <a
 				class="cactus-link inline-block"
 				href="https://www.tastelabs.com/"
 				target="_blank"
-				rel="noopener noreferrer">Taste Labs</a
-			>, building agentic products on the Taste Engine team. Previously I built <a
-				class="cactus-link inline-block"
-				href="/posts/langchain-lumi-ecommerce-copilot/">Lumi</a
-			> for 180,000+ merchants at Tiendanube and worked as a Software Engineer at Lemon. I also teach
-			<a class="cactus-link inline-block" href="/posts/unicen-agents-class/"
-				>AI agents in production at UNICEN</a
-			> and organize tech meetups in Argentina.
+				rel="noopener noreferrer"
+				aria-label="Taste Labs">Taste Labs</a
+			>.
 		</p>
 		<SocialList />
 	</section>
@@ -64,23 +58,6 @@ const pinnedPosts = sortedPosts.filter((p) => p.data.pinned).slice(0, MAX_PINNED
 					</li>
 				))
 			}
-		</ul>
-	</section>
-	<section class="mt-16">
-		<h2 class="title mb-4 text-xl">More</h2>
-		<ul class="space-y-2">
-			<li>
-				<a class="cactus-link inline-block" href="/projects/" data-astro-prefetch>Projects</a> —
-				production systems, open-source tools, and side projects.
-			</li>
-			<li>
-				<a class="cactus-link inline-block" href="/talks/" data-astro-prefetch>Talks &amp; Classes</a> —
-				UNICEN class on AI agents in production, meetups, and YouTube channels.
-			</li>
-			<li>
-				<a class="cactus-link inline-block" href="/about/" data-astro-prefetch>About</a> —
-				background, experience, and education.
-			</li>
 		</ul>
 	</section>
 </PageLayout>

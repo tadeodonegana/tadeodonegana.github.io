@@ -162,7 +162,7 @@ LangGraph and the rest of the LangChain stack gave us a lot of room to make thos
 
 A huge thank you to the AI Team at Tiendanube and to Alessandro Paolini, Ignacio Luciani, Juan Scavuzzo, Agustin Parraquini, Juan Fernandez Sosa, Claudio Martinez, Karem Carvalho, Joaquin Tornello and Ignacio Martin. Most of this work was built and shipped together with them. It's been a pleasure working with such an incredible team.
 
-This content is highly inspired by the talk we gave with Alessandro at the LangChain Buenos Aires Community meetup in April 2026 (also covered as a real-world production case in [my class on AI agents at UNICEN](/posts/unicen-agents-class/) and listed on [Projects](/projects/)).
+This content is highly inspired by the talk we gave with Alessandro at the LangChain Buenos Aires Community meetup in April 2026 (also covered as a real-world production case in [my class on AI agents at UNICEN](/posts/unicen-agents-class/)).
 
 ![Tadeo Donegana Braunschweig and Alessandro Paolini presenting on LangChain agentic solutions at the LangChain Buenos Aires Community meetup](./lumi-10.jpg)
 
